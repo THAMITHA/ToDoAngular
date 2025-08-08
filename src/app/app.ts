@@ -1,12 +1,7 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+// src/app/app.ts
+import { bootstrapApplication } from '@angular/platform-browser';
+import { UserTable } from './user-table/user-table';
+import { appConfig } from './app.config';
 
-@Component({
-  selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
-})
-export class App {
-  protected readonly title = signal('my-app');
-}
+bootstrapApplication(UserTable, appConfig)
+  .catch((err) => console.error(err));
